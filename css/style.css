@@ -432,15 +432,16 @@ body {
 }
 
 .result-name {
-  font-size: 32px;
-  font-weight: 800;
-  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  opacity: 0.8;
 }
 
-.result-subtitle {
-  font-size: 15px;
-  color: var(--text-muted);
-  margin-bottom: 24px;
+.result-type {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 20px;
 }
 
 .result-description {
