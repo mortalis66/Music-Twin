@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Scoring Tests</title>
+  <style>
+    body { font-family: monospace; padding: 20px; background: #111; color: #eee; }
+    .pass { color: #69f0ae; }
+    .fail { color: #ff5252; }
+    h2 { margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <h1>Scoring Engine Tests</h1>
+  <div id="results"></div>
+  <script type="module">
+    import { calculateVector, determineType, cosineSimilarity } from '../js/scoring.js';
+    import { QUESTIONS, PERSONALITY_TYPES, DIMENSIONS } from '../js/data.js';
+
+    const results = document.getElementById('results');
+    let passed = 0;
+    let failed = 0;
+
+    function assert(name, condition, detail) {
+      if (condition) {
+        passed++;
+        results.innerHTML += `<div class="pass">✓ ${name}</div>`;
+      } else {
+        failed++;
+        results.innerHTML += `<div class="fail">✗ ${name} — ${detail || 'failed'}</div>`;
+      }
+    }
+
+    function approxEqual(a, b, eps = 0.001) {
+      return Math.abs(a - b) < eps;
+    }
+
+    // Data integrity tests
+    assert('QUESTIONS has 8 entries', QUESTIONS.length === 8, `got ${QUESTIONS.length}`);
+    assert('PERSONALITY_TYPES has 12 entries', PERSONALITY_TYPES.length === 12, `got ${PERSONALITY_TYPES.length}`);
+    assert('DIMENSIONS has 8 entries', DIMENSIONS.length === 8, `got ${DIMENSIONS.length}`);
+
+    for (const type of PERSONALITY_TYPES) {
+      assert(
+        `${type.name} centroid has 8 dimensions`,
+        type.centroid.length === 8,
+        `got ${type.centroid.length}`
+      );
+    }
+
+    // calculateVector tests
+    const allFirstAnswers = {};
+    QUESTIONS.forEach((q, i) => {
+      if (q.type === 'grid') allFirstAnswers[q.id] = [0];
+      else if (q.type === 'slider') allFirstAnswers[q.id] = 0.5;
+      else allFirstAnswers[q.id] = 0;
+    });
+
+    const vec = calculateVector(allFirstAnswers);
+    assert('calculateVector returns 8-element array', vec.length === 8, `got ${vec.length}`);
+    assert(
+      'calculateVector values in [0,1]',
+      vec.every(v => v >= 0 && v <= 1),
+      `values: ${vec.map(v => v.toFixed(2)).join(', ')}`
+    );
+
+    // determineType tests
+    const nachtuil = PERSONALITY_TYPES.find(t => t.id === 'nachtuil');
+    const result = determineType(nachtuil.centroid);
+    assert(
+      'determineType with Nachtuil centroid returns Nachtuil',
+      result.id === 'nachtuil',
+      `got ${result.id}`
+    );
+
+    // Verify each type matches its own centroid best
+    let selfMatchCount = 0;
+    for (const type of PERSONALITY_TYPES) {
+      const matched = determineType(type.centroid);
+      if (matched.id === type.id) selfMatchCount++;
+    }
+    assert(
+      'Each type matches its own centroid best',
+      selfMatchCount === PERSONALITY_TYPES.length,
+      `${selfMatchCount}/${PERSONALITY_TYPES.length} matched`
+    );
+
+    // cosineSimilarity tests
+    assert(
+      'cosineSimilarity identical vectors = 1.0',
+      approxEqual(cosineSimilarity([1, 0, 0], [1, 0, 0]), 1.0),
+      `got ${cosineSimilarity([1, 0, 0], [1, 0, 0])}`
+    );
+
+    assert(
+      'cosineSimilarity orthogonal vectors = 0.0',
+      approxEqual(cosineSimilarity([1, 0, 0], [0, 1, 0]), 0.0),
+      `got ${cosineSimilarity([1, 0, 0], [0, 1, 0])}`
+    );
+
+    assert(
+      'cosineSimilarity zero vector = 0 (not NaN)',
+      cosineSimilarity([0, 0, 0], [1, 1, 1]) === 0,
+      `got ${cosineSimilarity([0, 0, 0], [1, 1, 1])}`
+    );
+
+    assert(
+      'cosineSimilarity same direction = 1.0',
+      approxEqual(cosineSimilarity([2, 4, 6], [1, 2, 3]), 1.0),
+      `got ${cosineSimilarity([2, 4, 6], [1, 2, 3])}`
+    );
+
+    // Summary
+    results.innerHTML += `<h2>${passed} passed, ${failed} failed</h2>`;
+    if (failed === 0) {
+      results.innerHTML += '<div class="pass" style="font-size:24px">ALL TESTS PASS ✓</div>';
+    }
+  </script>
+</body>
+</html>
