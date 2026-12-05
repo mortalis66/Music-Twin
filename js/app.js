@@ -10,6 +10,7 @@ export function showScreen(id) {
   screens.forEach(s => s.classList.remove('active'));
   const target = document.getElementById(id);
   if (target) target.classList.add('active');
+  window.scrollTo(0, 0);
 }
 
 function handleQuizComplete() {
@@ -25,3 +26,6 @@ document.getElementById('btnStart').addEventListener('click', () => {
 });
 
 setOnComplete(handleQuizComplete);
+
+window.onerror = () => {};
+window.onunhandledrejection = (e) => e.preventDefault();
