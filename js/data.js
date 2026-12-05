@@ -12,7 +12,7 @@ export const DIMENSIONS = [
 export const QUESTIONS = [
   {
     id: 'genres',
-    text: 'Kies je top 3 genres',
+    text: 'Pick je top 3 genres',
     type: 'grid',
     dimension: 'genre_diversity',
     maxSelect: 3,
@@ -36,7 +36,7 @@ export const QUESTIONS = [
   },
   {
     id: 'energy',
-    text: 'Hoe wil je je voelen bij muziek?',
+    text: 'Welke energy wil je van je muziek?',
     type: 'slider',
     dimension: 'energy',
     min: { label: '😌 Chill', emoji: '😌' },
@@ -44,7 +44,7 @@ export const QUESTIONS = [
   },
   {
     id: 'discovery',
-    text: 'Hoe vind jij nieuwe muziek?',
+    text: 'Hoe vind jij nieuwe bangers?',
     type: 'single',
     dimension: 'discovery',
     options: [
@@ -56,7 +56,7 @@ export const QUESTIONS = [
   },
   {
     id: 'era',
-    text: 'Welk muziekdecennium past het beste bij je?',
+    text: 'Welk decennium is jouw era?',
     type: 'single',
     dimension: 'era',
     options: [
@@ -69,7 +69,7 @@ export const QUESTIONS = [
   },
   {
     id: 'time_of_day',
-    text: 'Wanneer luister je het meest?',
+    text: 'Wanneer hit je play?',
     type: 'single',
     dimension: 'time_of_day',
     options: [
@@ -81,7 +81,7 @@ export const QUESTIONS = [
   },
   {
     id: 'depth',
-    text: 'Hoe goed ken je je favoriete artiesten?',
+    text: 'Hoe deep zit je in je fav artiesten?',
     type: 'slider',
     dimension: 'depth',
     min: { label: '😊 De hits', emoji: '😊' },
@@ -89,7 +89,7 @@ export const QUESTIONS = [
   },
   {
     id: 'live',
-    text: 'Hoe vaak ga je naar concerten of festivals?',
+    text: 'Concerten en festivals — hoe hard ga jij?',
     type: 'single',
     dimension: 'live',
     options: [
@@ -101,7 +101,7 @@ export const QUESTIONS = [
   },
   {
     id: 'guilty_pleasure',
-    text: 'Kies je guilty pleasure',
+    text: 'Je guilty pleasure — no judgement',
     type: 'single',
     dimension: 'guilty_pleasure',
     options: [
@@ -114,7 +114,7 @@ export const QUESTIONS = [
   },
   {
     id: 'what_makes_good',
-    text: 'Wat maakt een nummer goed voor jou?',
+    text: 'Wat maakt een nummer een banger?',
     type: 'single',
     dimension: 'energy',
     options: [
@@ -127,7 +127,7 @@ export const QUESTIONS = [
   },
   {
     id: 'share_music',
-    text: 'Als je een goed nummer ontdekt, wat doe je?',
+    text: 'Je ontdekt een absolute banger — wat nu?',
     type: 'single',
     dimension: 'discovery',
     options: [
@@ -139,7 +139,7 @@ export const QUESTIONS = [
   },
   {
     id: 'ideal_moment',
-    text: 'Wat is jouw ideale muziekmoment?',
+    text: 'Jouw perfecte music moment?',
     type: 'single',
     dimension: 'live',
     options: [
@@ -151,7 +151,7 @@ export const QUESTIONS = [
   },
   {
     id: 'artist_range',
-    text: 'Hoeveel verschillende artiesten luister je per maand?',
+    text: 'Hoeveel artiesten heb je in je rotation?',
     type: 'single',
     dimension: 'genre_diversity',
     options: [
@@ -163,14 +163,14 @@ export const QUESTIONS = [
   },
   {
     id: 'fav_artist',
-    text: 'Wie is je favoriete artiest op dit moment?',
+    text: 'Je nummer 1 artiest rn?',
     type: 'text',
     scored: false,
     placeholder: 'Typ een artiestnaam...'
   },
   {
     id: 'last_concert',
-    text: 'Wat was je laatste concert of festival?',
+    text: 'Laatste concert of festival?',
     type: 'text',
     scored: false,
     placeholder: 'Bijv. Beyoncé in de Kuip, Lowlands 2025...'
@@ -182,8 +182,8 @@ export const PERSONALITY_TYPES = [
     id: 'nachtuil',
     name: 'De Nachtuil',
     emoji: '🦉',
-    description: 'Jij luistert het liefst als de wereld slaapt. Diepe beats, chille vibes, en muziek die je meeneemt op een reis. Je playlist is je dagboek.',
-    traits: ['Nachtmens', 'Deep listener', 'Sfeermaker'],
+    description: 'Late night vibes zijn jouw ding. Diepe beats, chill lo-fi, en muziek die hits different om 2 uur \'s nachts. Je playlist = je dagboek.',
+    traits: ['Night owl', 'Deep listener', 'Vibe curator'],
     color: '#7c4dff',
     centroid: [0.7, 0.3, 0.7, 0.6, 0.9, 0.8, 0.3, 0.6]
   },
@@ -191,8 +191,8 @@ export const PERSONALITY_TYPES = [
     id: 'festivalbeest',
     name: 'De Festivalbeest',
     emoji: '🎪',
-    description: 'Als er een podium staat, sta jij vooraan. Je leeft voor live muziek, hoge energie en die ene drop waar iedereen gek van wordt.',
-    traits: ['Energiebom', 'Live-junkie', 'Breed repertoire'],
+    description: 'Front row energy. Jij leeft voor die drop, die bass, dat moment waarop iedereen los gaat. Festival season is jouw hele personality.',
+    traits: ['Main character', 'Festival addict', 'Hype beast'],
     color: '#ff5252',
     centroid: [0.6, 0.9, 0.5, 0.7, 0.6, 0.5, 1.0, 0.7]
   },
@@ -200,8 +200,8 @@ export const PERSONALITY_TYPES = [
     id: 'tijdreiziger',
     name: 'De Tijdreiziger',
     emoji: '🕰️',
-    description: 'Jij weet dat de beste muziek al geschreven is. Van vinyl tot cassette — je kent de klassiekers én de vergeten pareltjes uit vervlogen tijden.',
-    traits: ['Retro-liefhebber', 'Muziekkenner', 'Vinyl-mentaliteit'],
+    description: 'Old school hits different voor jou. Van vinyl vibes tot cassette aesthetics — jij kent de classics die je ouders niet eens kennen.',
+    traits: ['Retro king', 'Old soul', 'Vinyl collector'],
     color: '#ffab40',
     centroid: [0.6, 0.4, 0.6, 0.1, 0.6, 0.9, 0.4, 0.3]
   },
@@ -209,8 +209,8 @@ export const PERSONALITY_TYPES = [
     id: 'ontdekker',
     name: 'De Ontdekker',
     emoji: '🔮',
-    description: 'Jij luistert naar artiesten voordat ze cool worden. Je graaft diep, ontdekt obscure genres en deelt je vondsten met iedereen die het horen wil.',
-    traits: ['Trendsetter', 'Nichéjager', 'Early adopter'],
+    description: 'Jij luistert naar artiesten before they blow up. Je vindt de underground gems en deelt ze met je inner circle. Basically een walking Spotify algorithm.',
+    traits: ['Trendsetter', 'Early adopter', 'Taste maker'],
     color: '#00e5ff',
     centroid: [0.9, 0.5, 0.9, 0.8, 0.7, 0.9, 0.5, 0.6]
   },
@@ -218,8 +218,8 @@ export const PERSONALITY_TYPES = [
     id: 'meezinger',
     name: 'De Meezinger',
     emoji: '🎤',
-    description: 'Als het op de radio komt, zing jij mee. Je houdt van feelgood-muziek, catchy refreinen en nummers waar iedereen de tekst van kent.',
-    traits: ['Karaoke-kampioen', 'Hitgevoelig', 'Positieve vibes'],
+    description: 'Jij kent ELKE lyric. Carpool karaoke champion, shower concert headliner. Als het catchy is, is het jouw anthem.',
+    traits: ['Lyric queen', 'Karaoke GOAT', 'Slay energy'],
     color: '#ff4081',
     centroid: [0.3, 0.5, 0.3, 0.7, 0.4, 0.2, 0.3, 0.4]
   },
@@ -227,8 +227,8 @@ export const PERSONALITY_TYPES = [
     id: 'beatmaker',
     name: 'De Beatmaker',
     emoji: '🎹',
-    description: 'Bass, beats en synths — dat is jouw wereld. Je hoort dingen in muziek die anderen missen en je weet precies welke BPM bij welk moment past.',
-    traits: ['Producer-oor', 'Nachtleven', 'Bass-liefhebber'],
+    description: 'Bass, beats, synths — jij hoort layers die anderen missen. Je weet exact welke BPM bij welk moment past. Producer mindset activated.',
+    traits: ['Producer brain', 'Bass head', 'Beat nerd'],
     color: '#e040fb',
     centroid: [0.7, 0.8, 0.6, 0.8, 0.9, 0.7, 0.6, 0.8]
   },
@@ -236,8 +236,8 @@ export const PERSONALITY_TYPES = [
     id: 'rockziel',
     name: 'De Rockziel',
     emoji: '🤘',
-    description: 'Gitaarriffs door je aderen, drumbeats in je hartslag. Van classic rock tot metal — als het hard gaat, ben jij gelukkig.',
-    traits: ['Headbanger', 'Gitaarheld', 'Moshpit-veteraan'],
+    description: 'Gitaarriffs in je DNA, drumbeats als hartslag. Van classic rock tot metal — als het HARD gaat ben jij happy. Moshpit warrior.',
+    traits: ['Headbanger', 'Guitar hero', 'Moshpit veteran'],
     color: '#ff6e40',
     centroid: [0.5, 0.8, 0.5, 0.3, 0.6, 0.7, 0.8, 0.3]
   },
@@ -245,8 +245,8 @@ export const PERSONALITY_TYPES = [
     id: 'dromer',
     name: 'De Dromer',
     emoji: '☁️',
-    description: 'Muziek is voor jou een wereld om in te verdwijnen. Atmospheric, ambient, of gewoon dat ene nummer op repeat — jij luistert met je ogen dicht.',
-    traits: ['Luisteraar', 'Sfeerzoeker', 'Introvert'],
+    description: 'Muziek is jouw escape. Ogen dicht, koptelefoon op, wereld uit. Atmospheric vibes, dat ene nummer op repeat — jij voelt muziek op een ander level.',
+    traits: ['Main character energy', 'Deep feeler', 'Introvert king'],
     color: '#82b1ff',
     centroid: [0.6, 0.2, 0.5, 0.5, 0.8, 0.6, 0.1, 0.5]
   },
@@ -254,8 +254,8 @@ export const PERSONALITY_TYPES = [
     id: 'groovemeester',
     name: 'De Groovemeester',
     emoji: '🕺',
-    description: 'Funk, soul, R&B — alles met een groove maakt jou blij. Je voeten bewegen vanzelf en je danst alsof niemand kijkt (maar iedereen kijkt).',
-    traits: ['Dansmachine', 'Soulvol', 'Feel-good expert'],
+    description: 'Funk, soul, R&B — als het groovy is, ben jij gone. Je danst alsof niemand kijkt (maar literally iedereen kijkt). Born to vibe.',
+    traits: ['Dance machine', 'Soulful', 'Groove master'],
     color: '#ffd740',
     centroid: [0.7, 0.6, 0.4, 0.4, 0.6, 0.5, 0.5, 0.4]
   },
@@ -263,8 +263,8 @@ export const PERSONALITY_TYPES = [
     id: 'hiphopper',
     name: 'De Hiphopper',
     emoji: '🎙️',
-    description: 'Bars, beats en straatcultuur. Jij kent de hele discografie van je favoriete rappers en weet welke producer welke beat maakte.',
-    traits: ['Lyrisch sterk', 'Cultuurkenner', 'Streetwise'],
+    description: 'Bars, beats, culture. Jij kent de hele discografie, weet welke producer welke beat maakte, en je opinion over beefs is FACTS.',
+    traits: ['Lyric nerd', 'Culture critic', 'Streetwise'],
     color: '#69f0ae',
     centroid: [0.5, 0.7, 0.5, 0.8, 0.7, 0.7, 0.4, 0.6]
   },
@@ -272,8 +272,8 @@ export const PERSONALITY_TYPES = [
     id: 'klassieker',
     name: 'De Klassieker',
     emoji: '🎻',
-    description: 'Van Bach tot Coltrane — jij waardeert vakmanschap en compositie. Muziek is voor jou kunst, en je luistert met volle aandacht.',
-    traits: ['Fijnproever', 'Ochtendluisteraar', 'Cultuurminnaar'],
+    description: 'Van Bach tot Coltrane — jij waardeert het echte vakmanschap. Terwijl anderen scrollen, zit jij met volle aandacht te luisteren. Respect.',
+    traits: ['Refined taste', 'Culture lover', 'No skip policy'],
     color: '#b388ff',
     centroid: [0.8, 0.2, 0.5, 0.1, 0.2, 0.9, 0.3, 0.3]
   },
@@ -281,8 +281,8 @@ export const PERSONALITY_TYPES = [
     id: 'alleseter',
     name: 'De Alleseter',
     emoji: '🌈',
-    description: 'Van metal tot musical, van K-pop tot klassiek — jij luistert naar alles en geniet overal van. Je playlist is een muzikale wereldreis.',
-    traits: ['Veelzijdig', 'Open mind', 'Muziekverslaafde'],
+    description: 'Van metal tot K-pop, van musical tot hardstyle — jij luistert naar ALLES. Je playlist is een chaos en je vindt het prachtig. No genre gatekeeping.',
+    traits: ['No skip squad', 'Open mind', 'Music addict'],
     color: '#64ffda',
     centroid: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
   }

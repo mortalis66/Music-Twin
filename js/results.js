@@ -23,7 +23,7 @@ export function showResults(answers, challengeType) {
   container.innerHTML = `
     <div class="results">
       <span class="result-emoji">${type.emoji}</span>
-      <h2 class="result-name" style="color:${type.color}">Je bent...</h2>
+      <h2 class="result-name" style="color:${type.color}">you are giving...</h2>
       <h1 class="result-type" style="color:${type.color}">${type.name}</h1>
       <p class="result-description">${type.description}</p>
       <div class="result-traits">
@@ -38,9 +38,9 @@ export function showResults(answers, challengeType) {
         <div id="twinResult" class="twin-searching">Je twin zoeken...</div>
       </div>` : ''}
       <div class="results-cta">
-        <button class="btn-primary" id="btnShare">Deel je resultaat →</button>
-        <button class="btn-accent" id="btnChallenge">Vergelijk met een vriend 🔗</button>
-        <button class="btn-link" id="btnRetry">Opnieuw proberen</button>
+        <button class="btn-primary btn-glow" id="btnChallenge">Dare je vrienden 🔥</button>
+        <button class="btn-accent" id="btnShare">Share je vibe ✨</button>
+        <button class="btn-link" id="btnRetry">Opnieuw</button>
       </div>
     </div>
   `;
@@ -48,6 +48,8 @@ export function showResults(answers, challengeType) {
   if (isAvailable()) {
     setTimeout(() => searchForTwin(vector, type), 2000);
   }
+
+  launchConfetti();
 
   document.getElementById('btnShare').addEventListener('click', () => {
     import('./share.js').then(({ shareOrDownload }) => shareOrDownload());
@@ -91,22 +93,22 @@ function buildComparison(myType, friendType) {
           <span class="compare-name" style="color:${friendType.color}">${friendType.name}</span>
         </div>
       </div>
-      <p class="compare-verdict">${same ? 'Jullie zijn hetzelfde type! 🎉' : `${label} — ${description}`}</p>
+      <p class="compare-verdict">${same ? 'OMG jullie zijn hetzelfde type! 🎉' : `${label} — ${description}`}</p>
     </div>`;
 }
 
 function getCompatLabel(pct) {
-  if (pct >= 90) return { label: 'Muzikale tweelingen', description: 'Jullie playlist is praktisch dezelfde!', emoji: '🔥' };
-  if (pct >= 75) return { label: 'Super match', description: 'Jullie vullen elkaar perfect aan.', emoji: '✨' };
-  if (pct >= 60) return { label: 'Goede klik', description: 'Veel overlap, maar genoeg verschil om elkaar te verrassen.', emoji: '🎶' };
-  if (pct >= 45) return { label: 'Interessante mix', description: 'Jullie brengen elk iets anders — dat kan verrassend goed werken.', emoji: '🤝' };
-  return { label: 'Tegengestelden', description: 'Jullie zijn elkaars muzikale tegenpool — maar dat trekt aan!', emoji: '⚡' };
+  if (pct >= 90) return { label: 'TWINS', description: 'Jullie playlist is basically dezelfde. Slay!', emoji: '🔥' };
+  if (pct >= 75) return { label: 'Perfect match', description: 'Jullie vibes zijn aligned. Iconic duo.', emoji: '✨' };
+  if (pct >= 60) return { label: 'Goede match', description: 'Veel overlap maar net genoeg verschil. Interesting.', emoji: '🎶' };
+  if (pct >= 45) return { label: 'Mixed vibes', description: 'Jullie brengen elk iets anders — could work tho.', emoji: '🤝' };
+  return { label: 'Opposites', description: 'Jullie zijn elkaars tegenpool — maar opposites attract!', emoji: '⚡' };
 }
 
 function shareChallenge(type) {
   const baseUrl = location.href.replace(/#.*$/, '');
   const matchUrl = `${baseUrl}#match-${type.id}`;
-  const text = `Ik ben ${type.emoji} ${type.name} — en jij? Doe de quiz en ontdek of we matchen!`;
+  const text = `Ik ben ${type.emoji} ${type.name} — dare jij de vibe check? Kijk of we matchen!`;
 
   if (navigator.share) {
     navigator.share({ title: 'MuziekTwin Match', text, url: matchUrl }).catch(() => {});
@@ -163,6 +165,25 @@ function escapeHtml(str) {
   const d = document.createElement('div');
   d.textContent = str;
   return d.innerHTML;
+}
+
+function launchConfetti() {
+  const colors = ['#e040fb', '#00e5ff', '#ff6090', '#69f0ae', '#ffd740', '#7c4dff'];
+  const container = document.getElementById('resultsContainer');
+  for (let i = 0; i < 50; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'confetti';
+    particle.style.cssText = `
+      left:${Math.random() * 100}%;
+      background:${colors[Math.floor(Math.random() * colors.length)]};
+      animation-delay:${Math.random() * 0.5}s;
+      animation-duration:${1.5 + Math.random() * 2}s;
+      width:${4 + Math.random() * 6}px;
+      height:${4 + Math.random() * 6}px;
+    `;
+    container.appendChild(particle);
+    setTimeout(() => particle.remove(), 4000);
+  }
 }
 
 function renderRadar(vector, color) {

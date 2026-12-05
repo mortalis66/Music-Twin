@@ -27,7 +27,7 @@ function renderQuestion(index) {
   currentIndex = index;
   const q = QUESTIONS[index];
 
-  counter.textContent = `Vraag ${index + 1} van ${QUESTIONS.length}`;
+  counter.textContent = `${index + 1} / ${QUESTIONS.length}`;
   progressFill.style.width = `${((index + 1) / QUESTIONS.length) * 100}%`;
   btnBack.style.visibility = index === 0 ? 'hidden' : 'visible';
 
@@ -54,7 +54,7 @@ function renderQuestion(index) {
 
 function renderGrid(q) {
   const selected = answers[q.id] || [];
-  let html = `<p class="quiz-grid__hint">Kies maximaal ${q.maxSelect}</p><div class="quiz-grid">`;
+  let html = `<p class="quiz-grid__hint">Pick ${q.maxSelect}</p><div class="quiz-grid">`;
   q.options.forEach((opt, i) => {
     const isSelected = selected.includes(i);
     const isDisabled = !isSelected && selected.length >= q.maxSelect;
@@ -64,7 +64,7 @@ function renderGrid(q) {
     </button>`;
   });
   html += '</div>';
-  html += `<button class="btn-primary btn-next${selected.length > 0 ? ' visible' : ''}" id="btnGridNext">Volgende →</button>`;
+  html += `<button class="btn-primary btn-next${selected.length > 0 ? ' visible' : ''}" id="btnGridNext">Next →</button>`;
   return html;
 }
 
@@ -114,7 +114,7 @@ function renderSlider(q) {
       <span>${q.max.label}</span>
     </div>
   </div>
-  <button class="btn-primary btn-next visible" id="btnSliderNext">Volgende →</button>`;
+  <button class="btn-primary btn-next visible" id="btnSliderNext">Next →</button>`;
 }
 
 function wireSlider(q) {
@@ -153,8 +153,8 @@ function renderText(q) {
   return `<div class="quiz-text">
     <input type="text" class="quiz-text__input" id="textInput" placeholder="${q.placeholder || ''}" value="${val}" maxlength="80" autocomplete="off">
   </div>
-  <button class="btn-primary btn-next visible" id="btnTextNext">Volgende →</button>
-  <button class="btn-link" id="btnTextSkip">Overslaan</button>`;
+  <button class="btn-primary btn-next visible" id="btnTextNext">Next →</button>
+  <button class="btn-link" id="btnTextSkip">Skip</button>`;
 }
 
 function wireText(q) {
@@ -193,7 +193,7 @@ function wireSingle(q) {
       options.forEach(o => o.classList.remove('selected'));
       opt.classList.add('selected');
 
-      setTimeout(advance, 400);
+      setTimeout(advance, 300);
     });
   });
 }

@@ -41,7 +41,7 @@ export async function generateShareCard(format = 'story') {
   const subtitleY = emojiY + 80;
   ctx.fillStyle = type.color + 'cc';
   ctx.font = '600 36px system-ui, sans-serif';
-  ctx.fillText('Je bent...', w / 2, subtitleY);
+  ctx.fillText('you are giving...', w / 2, subtitleY);
 
   // Type name
   const nameY = subtitleY + 70;
@@ -74,7 +74,7 @@ export async function generateShareCard(format = 'story') {
   const footerY = format === 'story' ? h * 0.92 : h * 0.9;
   ctx.fillStyle = '#616161';
   ctx.font = '400 26px system-ui, sans-serif';
-  ctx.fillText('Vind jouw MuziekTwin', w / 2, footerY);
+  ctx.fillText('Doe de vibe check', w / 2, footerY);
   ctx.fillStyle = type.color + '99';
   ctx.font = '600 28px system-ui, sans-serif';
   ctx.fillText('muziektwin.nl', w / 2, footerY + 40);

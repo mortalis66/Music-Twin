@@ -36,11 +36,11 @@ function detectChallenge() {
 
   banner.innerHTML = `
     <span class="challenge__emoji">${friendType.emoji}</span>
-    <span class="challenge__text">Je vriend is <strong style="color:${friendType.color}">${friendType.name}</strong></span>
+    <span class="challenge__text">Je bent gedared door <strong style="color:${friendType.color}">${friendType.name}</strong></span>
   `;
   banner.classList.remove('hidden');
-  subtitle.textContent = 'Doe de quiz en ontdek hoe goed jullie matchen!';
-  btn.innerHTML = 'Start de match <span aria-hidden="true">→</span>';
+  subtitle.textContent = 'Doe de vibe check en kijk of jullie matchen!';
+  btn.innerHTML = '<span>Accept the dare</span><span class="btn-arrow" aria-hidden="true">→</span>';
 }
 
 function updateCounter() {
@@ -48,7 +48,7 @@ function updateCounter() {
   if (!el) return;
   let count = parseInt(localStorage.getItem('mt_count') || '0', 10);
   if (count > 3) {
-    el.textContent = `${count.toLocaleString('nl-NL')} muziekliefhebbers deden de quiz`;
+    el.textContent = `${count.toLocaleString('nl-NL')} people deden al de vibe check`;
     el.classList.remove('hidden');
   }
 }

@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MuziekTwin — Vind je muzikale zielsverwant</title>
-  <meta name="description" content="Ontdek je muzikale persoonlijkheid en vind je MuziekTwin — iemand op de wereld met exact dezelfde muzieksmaak.">
+  <title>MuziekTwin — Wat is jouw music vibe?</title>
+  <meta name="description" content="Doe de vibe check en ontdek welk muziektype jij bent. Dare je vrienden en kijk wie het beste matcht!">
   <meta name="theme-color" content="#0a0a0a">
-  <meta property="og:title" content="MuziekTwin — Vind je muzikale zielsverwant">
-  <meta property="og:description" content="Ontdek je muzikale persoonlijkheid en vind je MuziekTwin.">
+  <meta property="og:title" content="MuziekTwin — Wat is jouw music vibe?">
+  <meta property="og:description" content="Doe de vibe check. Dare je vrienden. Wie matcht het beste?">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-size='28'>🎵</text></svg>">
@@ -23,13 +23,20 @@
   <section id="screen-welcome" class="screen active">
     <div class="container">
       <div class="welcome">
-        <div class="logo">🎵</div>
+        <div class="logo" aria-hidden="true">🎵</div>
         <h1 class="welcome__title">MuziekTwin</h1>
-        <p class="welcome__tagline">Vind je muzikale zielsverwant</p>
-        <p class="welcome__subtitle" id="welcomeSubtitle">Beantwoord 14 vragen over je muzieksmaak en ontdek welk muzikaal type jij bent — en wie op de wereld jouw twin is.</p>
+        <p class="welcome__tagline">Wat is jouw music vibe?</p>
+        <p class="welcome__subtitle" id="welcomeSubtitle">Ontdek welk muziektype jij bent en dare je vrienden om te matchen</p>
+        <div class="welcome__badges">
+          <span class="welcome__badge">14 vragen</span>
+          <span class="welcome__badge">2 min</span>
+          <span class="welcome__badge">gratis</span>
+        </div>
         <div class="welcome__challenge hidden" id="challengeBanner"></div>
-        <button class="btn-primary" id="btnStart">Start de quiz <span aria-hidden="true">→</span></button>
-        <p class="welcome__disclaimer">Duurt maar 3 minuten • Geen account nodig</p>
+        <button class="btn-primary btn-glow" id="btnStart">
+          <span>Doe de vibe check</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
         <p class="welcome__counter hidden" id="welcomeCounter"></p>
       </div>
     </div>
