@@ -26,6 +26,10 @@ export function showResults(answers) {
     </div>
   `;
 
+  document.getElementById('btnShare').addEventListener('click', () => {
+    import('./share.js').then(({ shareOrDownload }) => shareOrDownload());
+  });
+
   document.getElementById('btnRetry').addEventListener('click', () => {
     import('./quiz.js').then(({ startQuiz }) => {
       import('./app.js').then(({ showScreen }) => {
