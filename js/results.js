@@ -1,10 +1,10 @@
-import { calculateVector, determineType } from './scoring.js';
+import { calculateVector, determineType, cosineSimilarity } from './scoring.js';
 import { DIMENSIONS, PERSONALITY_TYPES } from './data.js';
 import { isAvailable, saveProfile, findTwin, getProfileCount } from './firebase.js';
 
 let currentResult = null;
 
-export function showResults(answers) {
+export function showResults(answers, challengeType) {
   const vector = calculateVector(answers);
   const type = determineType(vector);
   const favArtist = answers.fav_artist || '';
@@ -16,6 +16,8 @@ export function showResults(answers) {
       ${favArtist ? `<div class="fun-fact"><span class="fun-fact__label">Favoriete artiest</span><span class="fun-fact__value">${escapeHtml(favArtist)}</span></div>` : ''}
       ${lastConcert ? `<div class="fun-fact"><span class="fun-fact__label">Laatste concert</span><span class="fun-fact__value">${escapeHtml(lastConcert)}</span></div>` : ''}
     </div>` : '';
+
+  const compareHtml = challengeType ? buildComparison(type, challengeType) : '';
 
   const container = document.getElementById('resultsContainer');
   container.innerHTML = `
@@ -29,6 +31,7 @@ export function showResults(answers) {
       </div>
       ${funFacts}
       <div class="radar-chart">${renderRadar(vector, type.color)}</div>
+      ${compareHtml}
       ${isAvailable() ? `
       <div class="twin-section" id="twinSection">
         <input class="city-input" id="cityInput" placeholder="In welke stad luister jij? (optioneel)" maxlength="50">
@@ -36,6 +39,7 @@ export function showResults(answers) {
       </div>` : ''}
       <div class="results-cta">
         <button class="btn-primary" id="btnShare">Deel je resultaat →</button>
+        <button class="btn-accent" id="btnChallenge">Vergelijk met een vriend 🔗</button>
         <button class="btn-link" id="btnRetry">Opnieuw proberen</button>
       </div>
     </div>
@@ -49,6 +53,10 @@ export function showResults(answers) {
     import('./share.js').then(({ shareOrDownload }) => shareOrDownload());
   });
 
+  document.getElementById('btnChallenge').addEventListener('click', () => {
+    shareChallenge(type);
+  });
+
   document.getElementById('btnRetry').addEventListener('click', () => {
     import('./quiz.js').then(({ startQuiz }) => {
       import('./app.js').then(({ showScreen }) => {
@@ -57,6 +65,55 @@ export function showResults(answers) {
       });
     });
   });
+}
+
+function buildComparison(myType, friendType) {
+  const compat = Math.round(cosineSimilarity(myType.centroid, friendType.centroid) * 100);
+  const { label, description, emoji } = getCompatLabel(compat);
+  const same = myType.id === friendType.id;
+
+  return `
+    <div class="compare-panel">
+      <h3 class="compare-title">Jullie match</h3>
+      <div class="compare-versus">
+        <div class="compare-side">
+          <span class="compare-emoji">${myType.emoji}</span>
+          <span class="compare-label">Jij</span>
+          <span class="compare-name" style="color:${myType.color}">${myType.name}</span>
+        </div>
+        <div class="compare-score">
+          <span class="compare-percent" style="color:${compat >= 70 ? 'var(--success)' : compat >= 50 ? 'var(--accent)' : 'var(--primary)'}">${compat}%</span>
+          <span class="compare-emoji-label">${emoji}</span>
+        </div>
+        <div class="compare-side">
+          <span class="compare-emoji">${friendType.emoji}</span>
+          <span class="compare-label">Vriend</span>
+          <span class="compare-name" style="color:${friendType.color}">${friendType.name}</span>
+        </div>
+      </div>
+      <p class="compare-verdict">${same ? 'Jullie zijn hetzelfde type! 🎉' : `${label} — ${description}`}</p>
+    </div>`;
+}
+
+function getCompatLabel(pct) {
+  if (pct >= 90) return { label: 'Muzikale tweelingen', description: 'Jullie playlist is praktisch dezelfde!', emoji: '🔥' };
+  if (pct >= 75) return { label: 'Super match', description: 'Jullie vullen elkaar perfect aan.', emoji: '✨' };
+  if (pct >= 60) return { label: 'Goede klik', description: 'Veel overlap, maar genoeg verschil om elkaar te verrassen.', emoji: '🎶' };
+  if (pct >= 45) return { label: 'Interessante mix', description: 'Jullie brengen elk iets anders — dat kan verrassend goed werken.', emoji: '🤝' };
+  return { label: 'Tegengestelden', description: 'Jullie zijn elkaars muzikale tegenpool — maar dat trekt aan!', emoji: '⚡' };
+}
+
+function shareChallenge(type) {
+  const baseUrl = location.href.replace(/#.*$/, '');
+  const matchUrl = `${baseUrl}#match-${type.id}`;
+  const text = `Ik ben ${type.emoji} ${type.name} — en jij? Doe de quiz en ontdek of we matchen!`;
+
+  if (navigator.share) {
+    navigator.share({ title: 'MuziekTwin Match', text, url: matchUrl }).catch(() => {});
+  } else {
+    const waUrl = `https://wa.me/?text=${encodeURIComponent(text + '\n' + matchUrl)}`;
+    window.open(waUrl, '_blank');
+  }
 }
 
 export function getCurrentResult() {

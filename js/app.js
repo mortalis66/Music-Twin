@@ -1,11 +1,12 @@
 import { startQuiz, getAnswers, setOnComplete } from './quiz.js';
 import { showResults } from './results.js';
 import { initFirebase } from './firebase.js';
-import { QUESTIONS } from './data.js';
+import { QUESTIONS, PERSONALITY_TYPES } from './data.js';
 
 initFirebase();
 
 const screens = document.querySelectorAll('.screen');
+let challengeType = null;
 
 export function showScreen(id) {
   screens.forEach(s => s.classList.remove('active'));
@@ -14,14 +15,61 @@ export function showScreen(id) {
   window.scrollTo(0, 0);
 }
 
+export function getChallengeType() {
+  return challengeType;
+}
+
+function detectChallenge() {
+  const hash = location.hash;
+  const match = hash.match(/^#match-(.+)$/);
+  if (!match) return;
+
+  const typeId = match[1];
+  const friendType = PERSONALITY_TYPES.find(t => t.id === typeId);
+  if (!friendType) return;
+
+  challengeType = friendType;
+
+  const banner = document.getElementById('challengeBanner');
+  const subtitle = document.getElementById('welcomeSubtitle');
+  const btn = document.getElementById('btnStart');
+
+  banner.innerHTML = `
+    <span class="challenge__emoji">${friendType.emoji}</span>
+    <span class="challenge__text">Je vriend is <strong style="color:${friendType.color}">${friendType.name}</strong></span>
+  `;
+  banner.classList.remove('hidden');
+  subtitle.textContent = 'Doe de quiz en ontdek hoe goed jullie matchen!';
+  btn.innerHTML = 'Start de match <span aria-hidden="true">→</span>';
+}
+
+function updateCounter() {
+  const el = document.getElementById('welcomeCounter');
+  if (!el) return;
+  let count = parseInt(localStorage.getItem('mt_count') || '0', 10);
+  if (count > 3) {
+    el.textContent = `${count.toLocaleString('nl-NL')} muziekliefhebbers deden de quiz`;
+    el.classList.remove('hidden');
+  }
+}
+
+function incrementCounter() {
+  const count = parseInt(localStorage.getItem('mt_count') || '0', 10) + 1;
+  localStorage.setItem('mt_count', String(count));
+}
+
 function handleQuizComplete() {
   const answers = getAnswers();
   const scoredCount = QUESTIONS.filter(q => q.scored !== false).length;
   const scoredAnswers = QUESTIONS.filter(q => q.scored !== false && answers[q.id] !== undefined).length;
   if (scoredAnswers < scoredCount) return;
-  showResults(answers);
+  incrementCounter();
+  showResults(answers, challengeType);
   showScreen('screen-results');
 }
+
+detectChallenge();
+updateCounter();
 
 document.getElementById('btnStart').addEventListener('click', () => {
   startQuiz();
