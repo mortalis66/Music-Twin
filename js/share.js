@@ -1,7 +1,7 @@
 import { getCurrentResult } from './results.js';
 
 export async function generateShareCard(format = 'story') {
-  const { type, vector } = getCurrentResult();
+  const { type, vector, favArtist } = getCurrentResult();
   const w = 1080;
   const h = format === 'story' ? 1920 : 1080;
 
@@ -55,8 +55,19 @@ export async function generateShareCard(format = 'story') {
   ctx.font = '400 28px system-ui, sans-serif';
   wrapText(ctx, type.description, w / 2, descY, w - 160, 40);
 
+  // Fav artist (if provided)
+  if (favArtist) {
+    const artistY = format === 'story' ? h * 0.54 : h * 0.62;
+    ctx.fillStyle = '#616161';
+    ctx.font = '400 24px system-ui, sans-serif';
+    ctx.fillText('Favoriete artiest', w / 2, artistY);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 32px system-ui, sans-serif';
+    ctx.fillText(favArtist.length > 30 ? favArtist.slice(0, 28) + '...' : favArtist, w / 2, artistY + 42);
+  }
+
   // Trait badges
-  const traitsY = format === 'story' ? h * 0.58 : h * 0.68;
+  const traitsY = format === 'story' ? (favArtist ? h * 0.63 : h * 0.58) : (favArtist ? h * 0.73 : h * 0.68);
   drawTraitBadges(ctx, type.traits, w / 2, traitsY, type.color);
 
   // Footer

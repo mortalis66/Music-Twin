@@ -7,7 +7,15 @@ let currentResult = null;
 export function showResults(answers) {
   const vector = calculateVector(answers);
   const type = determineType(vector);
-  currentResult = { type, vector };
+  const favArtist = answers.fav_artist || '';
+  const lastConcert = answers.last_concert || '';
+  currentResult = { type, vector, favArtist, lastConcert };
+
+  const funFacts = (favArtist || lastConcert) ? `
+    <div class="result-fun-facts">
+      ${favArtist ? `<div class="fun-fact"><span class="fun-fact__label">Favoriete artiest</span><span class="fun-fact__value">${escapeHtml(favArtist)}</span></div>` : ''}
+      ${lastConcert ? `<div class="fun-fact"><span class="fun-fact__label">Laatste concert</span><span class="fun-fact__value">${escapeHtml(lastConcert)}</span></div>` : ''}
+    </div>` : '';
 
   const container = document.getElementById('resultsContainer');
   container.innerHTML = `
@@ -19,6 +27,7 @@ export function showResults(answers) {
       <div class="result-traits">
         ${type.traits.map(t => `<span class="result-trait">${t}</span>`).join('')}
       </div>
+      ${funFacts}
       <div class="radar-chart">${renderRadar(vector, type.color)}</div>
       ${isAvailable() ? `
       <div class="twin-section" id="twinSection">
@@ -91,6 +100,12 @@ async function searchForTwin(vector, type) {
   }
 
   if (cityInput) cityInput.style.display = 'none';
+}
+
+function escapeHtml(str) {
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
 }
 
 function renderRadar(vector, color) {

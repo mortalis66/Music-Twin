@@ -105,12 +105,75 @@ export const QUESTIONS = [
     type: 'single',
     dimension: 'guilty_pleasure',
     options: [
-      { label: 'Schlager & volksmuziek', emoji: '🍺', value: 0.2 },
+      { label: '90s/00s cheesy pop', emoji: '🫣', value: 0.2 },
       { label: 'K-pop', emoji: '🇰🇷', value: 0.5 },
       { label: 'Musicals', emoji: '🎭', value: 0.4 },
       { label: 'Hardstyle & hardcore', emoji: '💥', value: 0.8 },
       { label: 'Guilty-free — ik schaam me nergens voor', emoji: '😎', value: 0.6 }
     ]
+  },
+  {
+    id: 'what_makes_good',
+    text: 'Wat maakt een nummer goed voor jou?',
+    type: 'single',
+    dimension: 'energy',
+    options: [
+      { label: 'De tekst en het verhaal', emoji: '📖', value: 0.3 },
+      { label: 'De melodie', emoji: '🎶', value: 0.4 },
+      { label: 'Het ritme en de beat', emoji: '🥁', value: 0.7 },
+      { label: 'Het gevoel en de sfeer', emoji: '✨', value: 0.5 },
+      { label: 'De drop of het climax-moment', emoji: '💥', value: 0.9 }
+    ]
+  },
+  {
+    id: 'share_music',
+    text: 'Als je een goed nummer ontdekt, wat doe je?',
+    type: 'single',
+    dimension: 'discovery',
+    options: [
+      { label: 'Lekker voor mezelf houden', emoji: '🤫', value: 0.3 },
+      { label: 'Meteen naar vrienden sturen', emoji: '📲', value: 0.6 },
+      { label: 'Toevoegen aan mijn perfecte playlist', emoji: '📋', value: 0.5 },
+      { label: 'Posten op socials', emoji: '📣', value: 0.8 }
+    ]
+  },
+  {
+    id: 'ideal_moment',
+    text: 'Wat is jouw ideale muziekmoment?',
+    type: 'single',
+    dimension: 'live',
+    options: [
+      { label: 'Alleen met koptelefoon op', emoji: '🎧', value: 0.1 },
+      { label: 'Met vrienden in de auto', emoji: '🚗', value: 0.4 },
+      { label: 'Intiem concert in een klein zaaltje', emoji: '🎸', value: 0.7 },
+      { label: 'Vooraan bij een festival', emoji: '🎪', value: 1.0 }
+    ]
+  },
+  {
+    id: 'artist_range',
+    text: 'Hoeveel verschillende artiesten luister je per maand?',
+    type: 'single',
+    dimension: 'genre_diversity',
+    options: [
+      { label: 'Minder dan 10 — ik weet wat ik leuk vind', emoji: '🎯', value: 0.2 },
+      { label: '10–30 — een vaste selectie', emoji: '📀', value: 0.4 },
+      { label: '30–100 — ik luister breed', emoji: '🌍', value: 0.7 },
+      { label: '100+ — alles en iedereen', emoji: '🌈', value: 0.9 }
+    ]
+  },
+  {
+    id: 'fav_artist',
+    text: 'Wie is je favoriete artiest op dit moment?',
+    type: 'text',
+    scored: false,
+    placeholder: 'Typ een artiestnaam...'
+  },
+  {
+    id: 'last_concert',
+    text: 'Wat was je laatste concert of festival?',
+    type: 'text',
+    scored: false,
+    placeholder: 'Bijv. Beyoncé in de Kuip, Lowlands 2025...'
   }
 ];
 

@@ -37,6 +37,8 @@ function renderQuestion(index) {
     html += renderGrid(q);
   } else if (q.type === 'slider') {
     html += renderSlider(q);
+  } else if (q.type === 'text') {
+    html += renderText(q);
   } else {
     html += renderSingle(q);
   }
@@ -46,6 +48,7 @@ function renderQuestion(index) {
 
   if (q.type === 'grid') wireGrid(q);
   else if (q.type === 'slider') wireSlider(q);
+  else if (q.type === 'text') wireText(q);
   else wireSingle(q);
 }
 
@@ -143,6 +146,41 @@ function renderSingle(q) {
   });
   html += '</div>';
   return html;
+}
+
+function renderText(q) {
+  const val = answers[q.id] || '';
+  return `<div class="quiz-text">
+    <input type="text" class="quiz-text__input" id="textInput" placeholder="${q.placeholder || ''}" value="${val}" maxlength="80" autocomplete="off">
+  </div>
+  <button class="btn-primary btn-next visible" id="btnTextNext">Volgende →</button>
+  <button class="btn-link" id="btnTextSkip">Overslaan</button>`;
+}
+
+function wireText(q) {
+  const input = document.getElementById('textInput');
+  const btnNext = document.getElementById('btnTextNext');
+  const btnSkip = document.getElementById('btnTextSkip');
+
+  input.focus();
+
+  input.addEventListener('input', () => {
+    answers[q.id] = input.value.trim();
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') advance();
+  });
+
+  btnNext.addEventListener('click', () => {
+    answers[q.id] = input.value.trim();
+    advance();
+  });
+
+  btnSkip.addEventListener('click', () => {
+    answers[q.id] = '';
+    advance();
+  });
 }
 
 function wireSingle(q) {

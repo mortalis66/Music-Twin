@@ -1,6 +1,7 @@
 import { startQuiz, getAnswers, setOnComplete } from './quiz.js';
 import { showResults } from './results.js';
 import { initFirebase } from './firebase.js';
+import { QUESTIONS } from './data.js';
 
 initFirebase();
 
@@ -15,7 +16,9 @@ export function showScreen(id) {
 
 function handleQuizComplete() {
   const answers = getAnswers();
-  if (Object.keys(answers).length < 8) return;
+  const scoredCount = QUESTIONS.filter(q => q.scored !== false).length;
+  const scoredAnswers = QUESTIONS.filter(q => q.scored !== false && answers[q.id] !== undefined).length;
+  if (scoredAnswers < scoredCount) return;
   showResults(answers);
   showScreen('screen-results');
 }

@@ -2,25 +2,38 @@ import { QUESTIONS, PERSONALITY_TYPES, DIMENSIONS } from './data.js';
 
 export function calculateVector(answers) {
   const vector = new Array(DIMENSIONS.length).fill(0);
+  const counts = new Array(DIMENSIONS.length).fill(0);
 
-  QUESTIONS.forEach((q, i) => {
+  QUESTIONS.forEach(q => {
+    if (q.scored === false) return;
     const answer = answers[q.id];
     if (answer === undefined || answer === null) return;
 
+    const dimIdx = DIMENSIONS.indexOf(q.dimension);
+    if (dimIdx === -1) return;
+
+    let val = 0;
     if (q.type === 'grid') {
       const selected = Array.isArray(answer) ? answer : [answer];
       const avgValue = selected.length > 0
         ? selected.reduce((sum, idx) => sum + q.options[idx].value, 0) / selected.length
         : 0;
       const diversity = Math.min(selected.length / 3, 1);
-      vector[i] = (avgValue + diversity) / 2;
+      val = (avgValue + diversity) / 2;
     } else if (q.type === 'slider') {
-      vector[i] = typeof answer === 'number' ? Math.max(0, Math.min(1, answer)) : 0;
+      val = typeof answer === 'number' ? Math.max(0, Math.min(1, answer)) : 0;
     } else {
       const opt = q.options[answer];
-      vector[i] = opt ? opt.value : 0;
+      val = opt ? opt.value : 0;
     }
+
+    vector[dimIdx] += val;
+    counts[dimIdx]++;
   });
+
+  for (let i = 0; i < vector.length; i++) {
+    if (counts[i] > 0) vector[i] /= counts[i];
+  }
 
   return vector;
 }
