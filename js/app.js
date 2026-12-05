@@ -1,5 +1,8 @@
 import { startQuiz, getAnswers, setOnComplete } from './quiz.js';
 import { showResults } from './results.js';
+import { initFirebase } from './firebase.js';
+
+initFirebase();
 
 const screens = document.querySelectorAll('.screen');
 

@@ -1,5 +1,6 @@
 import { calculateVector, determineType } from './scoring.js';
-import { DIMENSIONS } from './data.js';
+import { DIMENSIONS, PERSONALITY_TYPES } from './data.js';
+import { isAvailable, saveProfile, findTwin, getProfileCount } from './firebase.js';
 
 let currentResult = null;
 
@@ -19,12 +20,21 @@ export function showResults(answers) {
         ${type.traits.map(t => `<span class="result-trait">${t}</span>`).join('')}
       </div>
       <div class="radar-chart">${renderRadar(vector, type.color)}</div>
+      ${isAvailable() ? `
+      <div class="twin-section" id="twinSection">
+        <input class="city-input" id="cityInput" placeholder="In welke stad luister jij? (optioneel)" maxlength="50">
+        <div id="twinResult" class="twin-searching">Je twin zoeken...</div>
+      </div>` : ''}
       <div class="results-cta">
         <button class="btn-primary" id="btnShare">Deel je resultaat →</button>
         <button class="btn-link" id="btnRetry">Opnieuw proberen</button>
       </div>
     </div>
   `;
+
+  if (isAvailable()) {
+    setTimeout(() => searchForTwin(vector, type), 2000);
+  }
 
   document.getElementById('btnShare').addEventListener('click', () => {
     import('./share.js').then(({ shareOrDownload }) => shareOrDownload());
@@ -42,6 +52,45 @@ export function showResults(answers) {
 
 export function getCurrentResult() {
   return currentResult;
+}
+
+async function searchForTwin(vector, type) {
+  const twinResult = document.getElementById('twinResult');
+  const cityInput = document.getElementById('cityInput');
+  if (!twinResult) return;
+
+  const city = cityInput ? cityInput.value.trim() : '';
+  const docId = await saveProfile(vector, type.id, city);
+
+  if (!docId) {
+    twinResult.innerHTML = '<p class="twin-searching">Even geduld...</p>';
+    return;
+  }
+
+  const twin = await findTwin(vector, docId);
+
+  if (twin) {
+    const twinType = PERSONALITY_TYPES.find(t => t.id === twin.typeId);
+    twinResult.innerHTML = `
+      <div class="twin-card">
+        <span class="twin-match">${twin.similarity}%</span>
+        <p>match met een <strong>${twinType ? twinType.name : twin.typeId}</strong>
+        ${twinType ? twinType.emoji : ''}</p>
+        ${twin.city ? `<p style="color:var(--text-muted);font-size:14px">uit ${twin.city}</p>` : ''}
+      </div>`;
+  } else {
+    const count = await getProfileCount();
+    twinResult.innerHTML = `
+      <div class="twin-card">
+        <p class="twin-searching">Je twin wordt gezocht...</p>
+        <p style="color:var(--text-muted);font-size:14px;margin-top:8px">
+          ${count} muziekliefhebber${count !== 1 ? 's' : ''} ${count !== 1 ? 'doen' : 'doet'} al mee.<br>
+          Deel dit om je twin sneller te vinden!
+        </p>
+      </div>`;
+  }
+
+  if (cityInput) cityInput.style.display = 'none';
 }
 
 function renderRadar(vector, color) {
