@@ -166,7 +166,7 @@ export const QUESTIONS = [
   },
   {
     id: 'fav_artist',
-    text: 'Je nummer 1 artiest rn?',
+    text: 'Je nummer 1 artiest op dit moment?',
     type: 'text',
     scored: false,
     placeholder: 'Typ een artiestnaam...'
