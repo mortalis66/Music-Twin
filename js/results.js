@@ -154,7 +154,7 @@ function showFullResults(container, type, vector, favArtist, lastConcert, challe
     shareChallenge(type);
   });
 
-  initSoundDNA(vector, type.color);
+  initSoundDNA(type.id);
 
   document.getElementById('btnRetry').addEventListener('click', () => {
     import('./quiz.js').then(({ startQuiz }) => {
@@ -258,7 +258,7 @@ async function searchForTwin(vector, type) {
   if (cityInput) cityInput.style.display = 'none';
 }
 
-function initSoundDNA(vector, typeColor) {
+function initSoundDNA(typeId) {
   const btn = document.getElementById('btnSoundDna');
   const viz = document.getElementById('soundDnaViz');
   const tags = document.getElementById('soundDnaTags');
@@ -266,8 +266,8 @@ function initSoundDNA(vector, typeColor) {
   const label = document.getElementById('soundDnaLabel');
   if (!btn) return;
 
-  const desc = getSoundDNADescription(vector);
-  tags.innerHTML = [desc.scaleLabel, `${desc.bpm} BPM`, desc.waveLabel]
+  const desc = getSoundDNADescription(typeId);
+  tags.innerHTML = [desc.mood, desc.style]
     .map(t => `<span class="sound-dna__tag">${t}</span>`).join('');
 
   const barCount = 24;
@@ -297,6 +297,15 @@ function initSoundDNA(vector, typeColor) {
     viz.querySelectorAll('.sound-dna__bar').forEach(b => b.style.height = '8px');
   }
 
+  function resetPlayer() {
+    currentDna = null;
+    btn.classList.remove('playing');
+    viz.classList.remove('active');
+    icon.textContent = '▶';
+    label.textContent = 'Opnieuw afspelen';
+    stopAnimation();
+  }
+
   btn.addEventListener('click', () => {
     if (currentDna) {
       currentDna.stop();
@@ -309,24 +318,17 @@ function initSoundDNA(vector, typeColor) {
       return;
     }
 
-    trackEvent('sound_dna_play', {});
-    currentDna = playSoundDNA(vector, typeColor);
+    trackEvent('sound_dna_play', { type: typeId });
+    currentDna = playSoundDNA(typeId);
+    if (!currentDna) return;
+
     btn.classList.add('playing');
     viz.classList.add('active');
     icon.textContent = '⏸';
     label.textContent = 'Speelt af...';
     animateBars();
 
-    setTimeout(() => {
-      if (currentDna) {
-        currentDna = null;
-        btn.classList.remove('playing');
-        viz.classList.remove('active');
-        icon.textContent = '▶';
-        label.textContent = 'Opnieuw afspelen';
-        stopAnimation();
-      }
-    }, (currentDna.duration + 1) * 1000);
+    currentDna.audio.addEventListener('ended', resetPlayer);
   });
 }
 
