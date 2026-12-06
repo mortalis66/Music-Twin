@@ -79,3 +79,28 @@ export async function getProfileCount() {
     return 0;
   }
 }
+
+export async function getGlobalCount() {
+  if (!available) return null;
+  try {
+    const doc = await db.collection('meta').doc('counter').get();
+    return doc.exists ? (doc.data().count || 0) : 0;
+  } catch (e) {
+    return null;
+  }
+}
+
+export async function incrementGlobalCount() {
+  if (!available) return null;
+  try {
+    const ref = db.collection('meta').doc('counter');
+    await ref.set(
+      { count: window.firebase.firestore.FieldValue.increment(1) },
+      { merge: true }
+    );
+    const doc = await ref.get();
+    return doc.data().count || 0;
+  } catch (e) {
+    return null;
+  }
+}

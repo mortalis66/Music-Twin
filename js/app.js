@@ -1,6 +1,6 @@
 import { startQuiz, getAnswers, setOnComplete } from './quiz.js';
 import { showResults } from './results.js';
-import { initFirebase } from './firebase.js';
+import { initFirebase, getGlobalCount, incrementGlobalCount, isAvailable } from './firebase.js';
 import { QUESTIONS, PERSONALITY_TYPES } from './data.js';
 
 initFirebase();
@@ -43,19 +43,31 @@ function detectChallenge() {
   btn.innerHTML = '<span>Accept the dare</span><span class="btn-arrow" aria-hidden="true">→</span>';
 }
 
-function updateCounter() {
+async function updateCounter() {
   const el = document.getElementById('welcomeCounter');
   if (!el) return;
-  let count = parseInt(localStorage.getItem('mt_count') || '0', 10);
+
+  let count = null;
+  if (isAvailable()) {
+    count = await getGlobalCount();
+  }
+  if (count === null) {
+    count = parseInt(localStorage.getItem('mt_count') || '0', 10);
+  }
+
   if (count > 3) {
     el.textContent = `${count.toLocaleString('nl-NL')} people deden al de vibe check`;
     el.classList.remove('hidden');
   }
 }
 
-function incrementCounter() {
-  const count = parseInt(localStorage.getItem('mt_count') || '0', 10) + 1;
-  localStorage.setItem('mt_count', String(count));
+async function incrementCounter() {
+  const local = parseInt(localStorage.getItem('mt_count') || '0', 10) + 1;
+  localStorage.setItem('mt_count', String(local));
+
+  if (isAvailable()) {
+    await incrementGlobalCount();
+  }
 }
 
 function handleQuizComplete() {
