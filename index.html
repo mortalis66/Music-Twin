@@ -77,17 +77,25 @@
   </section>
 
   <script>
-    // Generate equalizer bars
+    // Generate colorful equalizer bars
     const eqBars = document.getElementById('eqBars');
+    const barColors = [
+      ['#e040fb','#ea80fc'], ['#00e5ff','#18ffff'], ['#ff6090','#ff80ab'],
+      ['#7c4dff','#b388ff'], ['#69f0ae','#b9f6ca'], ['#ffd740','#ffe57f'],
+      ['#ff9100','#ffab40'], ['#40c4ff','#80d8ff']
+    ];
     for (let i = 0; i < 40; i++) {
       const bar = document.createElement('div');
       bar.className = 'eq-bar';
       const minH = 4 + Math.random() * 12;
       const maxH = 30 + Math.random() * 70;
+      const c = barColors[Math.floor(Math.random() * barColors.length)];
       bar.style.setProperty('--min', minH + 'px');
       bar.style.setProperty('--max', maxH + 'px');
       bar.style.setProperty('--dur', (0.6 + Math.random() * 1.2) + 's');
       bar.style.setProperty('--delay', (Math.random() * 0.8) + 's');
+      bar.style.setProperty('--bar-color', c[0]);
+      bar.style.setProperty('--bar-color-top', c[1]);
       eqBars.appendChild(bar);
     }
   </script>

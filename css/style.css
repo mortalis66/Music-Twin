@@ -71,7 +71,7 @@ body::before {
   align-items: flex-end;
   justify-content: center;
   gap: 3px;
-  opacity: 0.08;
+  opacity: 0.12;
   pointer-events: none;
   z-index: 0;
 }
@@ -79,7 +79,7 @@ body::before {
 .eq-bar {
   width: 4px;
   border-radius: 2px 2px 0 0;
-  background: linear-gradient(to top, var(--primary), var(--accent));
+  background: linear-gradient(to top, var(--bar-color, var(--primary)), var(--bar-color-top, var(--accent)));
   animation: eqBounce var(--dur, 1s) ease-in-out infinite alternate;
   animation-delay: var(--delay, 0s);
 }
