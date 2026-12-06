@@ -173,10 +173,10 @@ export const QUESTIONS = [
   },
   {
     id: 'last_concert',
-    text: 'Laatste concert of festival?',
+    text: 'Beste concert of festival ooit?',
     type: 'text',
     scored: false,
-    placeholder: 'Bijv. Beyoncé in de Kuip, Lowlands 2025...'
+    placeholder: 'Bijv. Beyoncé in de Kuip, Lowlands...'
   }
 ];
 

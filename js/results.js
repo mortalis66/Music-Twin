@@ -14,7 +14,7 @@ export function showResults(answers, challengeType) {
   const funFacts = (favArtist || lastConcert) ? `
     <div class="result-fun-facts">
       ${favArtist ? `<div class="fun-fact"><span class="fun-fact__label">Favoriete artiest</span><span class="fun-fact__value">${escapeHtml(favArtist)}</span></div>` : ''}
-      ${lastConcert ? `<div class="fun-fact"><span class="fun-fact__label">Laatste concert</span><span class="fun-fact__value">${escapeHtml(lastConcert)}</span></div>` : ''}
+      ${lastConcert ? `<div class="fun-fact"><span class="fun-fact__label">Beste concert</span><span class="fun-fact__value">${escapeHtml(lastConcert)}</span></div>` : ''}
     </div>` : '';
 
   const compareHtml = challengeType ? buildComparison(type, challengeType) : '';
