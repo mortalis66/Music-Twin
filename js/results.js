@@ -1,6 +1,7 @@
 import { calculateVector, determineType, cosineSimilarity } from './scoring.js';
 import { DIMENSIONS, PERSONALITY_TYPES } from './data.js';
 import { isAvailable, saveProfile, findTwin, getProfileCount } from './firebase.js';
+import { playSoundDNA, getSoundDNADescription } from './sounddna.js';
 
 let currentResult = null;
 
@@ -115,6 +116,15 @@ function showFullResults(container, type, vector, favArtist, lastConcert, challe
       ${funFacts}
       <div class="radar-chart">${renderRadar(vector, type.color)}</div>
       ${compareHtml}
+      <div class="sound-dna" id="soundDna">
+        <p class="sound-dna__title">Jouw Sound DNA</p>
+        <button class="sound-dna__btn" id="btnSoundDna">
+          <span id="soundDnaIcon">▶</span>
+          <span id="soundDnaLabel">Speel je Sound DNA</span>
+        </button>
+        <div class="sound-dna__visualizer" id="soundDnaViz"></div>
+        <div class="sound-dna__tags" id="soundDnaTags"></div>
+      </div>
       ${isAvailable() ? `
       <div class="twin-section" id="twinSection">
         <input class="city-input" id="cityInput" placeholder="In welke stad luister jij? (optioneel)" maxlength="50">
@@ -143,6 +153,8 @@ function showFullResults(container, type, vector, favArtist, lastConcert, challe
     trackEvent('dare_click', { type: type.id });
     shareChallenge(type);
   });
+
+  initSoundDNA(vector, type.color);
 
   document.getElementById('btnRetry').addEventListener('click', () => {
     import('./quiz.js').then(({ startQuiz }) => {
@@ -244,6 +256,78 @@ async function searchForTwin(vector, type) {
   }
 
   if (cityInput) cityInput.style.display = 'none';
+}
+
+function initSoundDNA(vector, typeColor) {
+  const btn = document.getElementById('btnSoundDna');
+  const viz = document.getElementById('soundDnaViz');
+  const tags = document.getElementById('soundDnaTags');
+  const icon = document.getElementById('soundDnaIcon');
+  const label = document.getElementById('soundDnaLabel');
+  if (!btn) return;
+
+  const desc = getSoundDNADescription(vector);
+  tags.innerHTML = [desc.scaleLabel, `${desc.bpm} BPM`, desc.waveLabel]
+    .map(t => `<span class="sound-dna__tag">${t}</span>`).join('');
+
+  const barCount = 24;
+  const colors = ['var(--primary)', 'var(--accent)', 'var(--warm)', '#7c4dff', '#69f0ae'];
+  for (let i = 0; i < barCount; i++) {
+    const bar = document.createElement('div');
+    bar.className = 'sound-dna__bar';
+    bar.style.background = colors[i % colors.length];
+    viz.appendChild(bar);
+  }
+
+  let currentDna = null;
+  let animFrame = null;
+
+  function animateBars() {
+    const bars = viz.querySelectorAll('.sound-dna__bar');
+    bars.forEach(bar => {
+      const h = 4 + Math.random() * 28;
+      bar.style.height = h + 'px';
+    });
+    animFrame = requestAnimationFrame(animateBars);
+  }
+
+  function stopAnimation() {
+    if (animFrame) cancelAnimationFrame(animFrame);
+    animFrame = null;
+    viz.querySelectorAll('.sound-dna__bar').forEach(b => b.style.height = '8px');
+  }
+
+  btn.addEventListener('click', () => {
+    if (currentDna) {
+      currentDna.stop();
+      currentDna = null;
+      btn.classList.remove('playing');
+      viz.classList.remove('active');
+      icon.textContent = '▶';
+      label.textContent = 'Speel je Sound DNA';
+      stopAnimation();
+      return;
+    }
+
+    trackEvent('sound_dna_play', {});
+    currentDna = playSoundDNA(vector, typeColor);
+    btn.classList.add('playing');
+    viz.classList.add('active');
+    icon.textContent = '⏸';
+    label.textContent = 'Speelt af...';
+    animateBars();
+
+    setTimeout(() => {
+      if (currentDna) {
+        currentDna = null;
+        btn.classList.remove('playing');
+        viz.classList.remove('active');
+        icon.textContent = '▶';
+        label.textContent = 'Opnieuw afspelen';
+        stopAnimation();
+      }
+    }, (currentDna.duration + 1) * 1000);
+  });
 }
 
 function escapeHtml(str) {

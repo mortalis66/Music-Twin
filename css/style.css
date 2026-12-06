@@ -1307,3 +1307,98 @@ body::before {
 @keyframes vinylRotate {
   to { transform: rotate(360deg); }
 }
+
+/* === Sound DNA Player === */
+.sound-dna {
+  margin: 24px 0;
+  padding: 20px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.08);
+  text-align: center;
+}
+
+.sound-dna__title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.sound-dna__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 28px;
+  border: 2px solid var(--primary);
+  border-radius: var(--radius-pill);
+  background: rgba(224, 64, 251, 0.1);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.sound-dna__btn:hover {
+  background: rgba(224, 64, 251, 0.25);
+  transform: scale(1.03);
+}
+
+.sound-dna__btn:active {
+  transform: scale(0.97);
+}
+
+.sound-dna__btn.playing {
+  border-color: var(--accent);
+  background: rgba(0, 229, 255, 0.15);
+  animation: dnaPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes dnaPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.3); }
+  50% { box-shadow: 0 0 20px 4px rgba(0, 229, 255, 0.15); }
+}
+
+.sound-dna__visualizer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 32px;
+  margin-top: 16px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.sound-dna__visualizer.active {
+  opacity: 1;
+}
+
+.sound-dna__bar {
+  width: 4px;
+  border-radius: 2px;
+  height: 8px;
+  transition: height 0.1s ease;
+}
+
+.sound-dna__tags {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.sound-dna__tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-light);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
