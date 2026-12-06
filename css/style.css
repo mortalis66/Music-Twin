@@ -71,7 +71,7 @@ body::before {
   align-items: flex-end;
   justify-content: center;
   gap: 3px;
-  opacity: 0.12;
+  opacity: 0.35;
   pointer-events: none;
   z-index: 0;
 }
