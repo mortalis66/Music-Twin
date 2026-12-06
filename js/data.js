@@ -288,5 +288,14 @@ export const PERSONALITY_TYPES = [
     traits: ['No skip squad', 'Open mind', 'Music addict'],
     color: '#64ffda',
     centroid: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+  },
+  {
+    id: 'hollander',
+    name: 'De Hollander',
+    emoji: '🧡',
+    description: 'Van Goldband tot Broederliefde, van Hazes tot Tiësto — jij bent trots op Nederlandse muziek. Of het nou Nederpop, Nederhop of hardcore is, als het uit Holland komt, staat het op repeat.',
+    traits: ['Oranje bloed', 'Feestbeest', 'Dutch pride'],
+    color: '#ff6d00',
+    centroid: [0.4, 0.7, 0.3, 0.5, 0.6, 0.4, 0.7, 0.7]
   }
 ];

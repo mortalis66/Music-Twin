@@ -114,7 +114,7 @@ function shareChallenge(type) {
   const text = `Ik ben ${type.emoji} ${type.name} — dare jij de vibe check? Kijk of we matchen!`;
 
   if (navigator.share) {
-    navigator.share({ title: 'MuziekTwin Match', text, url: matchUrl }).catch(() => {});
+    navigator.share({ title: 'SoundSoul Match', text, url: matchUrl }).catch(() => {});
   } else {
     const waUrl = `https://wa.me/?text=${encodeURIComponent(text + '\n' + matchUrl)}`;
     window.open(waUrl, '_blank');

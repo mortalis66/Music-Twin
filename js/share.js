@@ -30,7 +30,7 @@ export async function generateShareCard(format = 'story') {
   ctx.fillStyle = '#9e9e9e';
   ctx.font = '600 32px system-ui, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('🎵 MuziekTwin', w / 2, cy);
+  ctx.fillText('🎵 SoundSoul', w / 2, cy);
 
   // Emoji
   const emojiY = format === 'story' ? h * 0.22 : h * 0.25;
@@ -77,25 +77,25 @@ export async function generateShareCard(format = 'story') {
   ctx.fillText('Doe de vibe check', w / 2, footerY);
   ctx.fillStyle = type.color + '99';
   ctx.font = '600 28px system-ui, sans-serif';
-  ctx.fillText('muziektwin.nl', w / 2, footerY + 40);
+  ctx.fillText('soundsoul.nl', w / 2, footerY + 40);
 
   return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
 }
 
 export async function shareOrDownload() {
   const blob = await generateShareCard('story');
-  const file = new File([blob], 'mijn-muziektwin.png', { type: 'image/png' });
+  const file = new File([blob], 'mijn-soundsoul.png', { type: 'image/png' });
 
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], title: 'Mijn MuziekTwin' });
+      await navigator.share({ files: [file], title: 'Mijn SoundSoul' });
       return;
     } catch (e) {
       if (e.name === 'AbortError') return;
     }
   }
 
-  downloadBlob(blob, 'mijn-muziektwin.png');
+  downloadBlob(blob, 'mijn-soundsoul.png');
 }
 
 function downloadBlob(blob, filename) {
