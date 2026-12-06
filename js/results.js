@@ -11,6 +11,87 @@ export function showResults(answers, challengeType) {
   const lastConcert = answers.last_concert || '';
   currentResult = { type, vector, favArtist, lastConcert };
 
+  trackEvent('quiz_complete', { type: type.id });
+
+  const container = document.getElementById('resultsContainer');
+  showRevealSequence(container, type, vector, favArtist, lastConcert, challengeType);
+}
+
+function showRevealSequence(container, type, vector, favArtist, lastConcert, challengeType) {
+  container.innerHTML = `
+    <div class="reveal-sequence">
+      <div class="reveal-phase reveal-analyzing" id="revealAnalyzing">
+        <div class="reveal-rings">
+          <div class="reveal-ring reveal-ring--1"></div>
+          <div class="reveal-ring reveal-ring--2"></div>
+          <div class="reveal-ring reveal-ring--3"></div>
+        </div>
+        <p class="reveal-text" id="revealText">Analyzing your vibe...</p>
+        <div class="reveal-wave">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="reveal-phase reveal-type hidden" id="revealType">
+        <span class="reveal-emoji" id="revealEmoji">${type.emoji}</span>
+        <p class="reveal-label">your music type is</p>
+        <h1 class="reveal-name" id="revealName" style="color:${type.color}">${type.name}</h1>
+      </div>
+    </div>
+  `;
+
+  const texts = ['Analyzing your vibe...', 'Scanning je genres...', 'Matching je energy...', 'Got it!'];
+  const revealText = document.getElementById('revealText');
+  let textIdx = 0;
+
+  const textInterval = setInterval(() => {
+    textIdx++;
+    if (textIdx < texts.length) {
+      revealText.style.opacity = '0';
+      setTimeout(() => {
+        revealText.textContent = texts[textIdx];
+        revealText.style.opacity = '1';
+      }, 200);
+    }
+  }, 800);
+
+  setTimeout(() => {
+    clearInterval(textInterval);
+    document.getElementById('revealAnalyzing').classList.add('reveal-fade-out');
+
+    setTimeout(() => {
+      const revealType = document.getElementById('revealType');
+      revealType.classList.remove('hidden');
+      revealType.classList.add('reveal-blast');
+
+      playRevealSound();
+
+      setTimeout(() => {
+        showFullResults(container, type, vector, favArtist, lastConcert, challengeType);
+      }, 2000);
+    }, 400);
+  }, 3200);
+}
+
+function playRevealSound() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const notes = [523.25, 659.25, 783.99, 1046.50];
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0, ctx.currentTime + i * 0.12);
+      gain.gain.linearRampToValueAtTime(0.15, ctx.currentTime + i * 0.12 + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.12 + 0.6);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(ctx.currentTime + i * 0.12);
+      osc.stop(ctx.currentTime + i * 0.12 + 0.6);
+    });
+  } catch (e) {}
+}
+
+function showFullResults(container, type, vector, favArtist, lastConcert, challengeType) {
   const funFacts = (favArtist || lastConcert) ? `
     <div class="result-fun-facts">
       ${favArtist ? `<div class="fun-fact"><span class="fun-fact__label">Favoriete artiest</span><span class="fun-fact__value">${escapeHtml(favArtist)}</span></div>` : ''}
@@ -19,7 +100,6 @@ export function showResults(answers, challengeType) {
 
   const compareHtml = challengeType ? buildComparison(type, challengeType) : '';
 
-  const container = document.getElementById('resultsContainer');
   container.innerHTML = `
     <div class="results">
       <div class="result-card" style="--type-color:${type.color}">
@@ -55,10 +135,12 @@ export function showResults(answers, challengeType) {
   launchConfetti();
 
   document.getElementById('btnShare').addEventListener('click', () => {
+    trackEvent('share_click', { type: type.id });
     import('./share.js').then(({ shareOrDownload }) => shareOrDownload());
   });
 
   document.getElementById('btnChallenge').addEventListener('click', () => {
+    trackEvent('dare_click', { type: type.id });
     shareChallenge(type);
   });
 
@@ -190,6 +272,20 @@ function launchConfetti() {
     setTimeout(() => particle.remove(), 4500);
   }
 }
+
+function trackEvent(name, data = {}) {
+  try {
+    const events = JSON.parse(localStorage.getItem('ss_events') || '[]');
+    events.push({ e: name, d: data, t: Date.now() });
+    if (events.length > 500) events.splice(0, events.length - 500);
+    localStorage.setItem('ss_events', JSON.stringify(events));
+  } catch (_) {}
+  if (typeof gtag === 'function') {
+    gtag('event', name, data);
+  }
+}
+
+export { trackEvent };
 
 function renderRadar(vector, color) {
   const size = 240;

@@ -1,5 +1,5 @@
 import { startQuiz, getAnswers, setOnComplete } from './quiz.js';
-import { showResults } from './results.js';
+import { showResults, trackEvent } from './results.js';
 import { initFirebase, getGlobalCount, incrementGlobalCount, isAvailable } from './firebase.js';
 import { QUESTIONS, PERSONALITY_TYPES } from './data.js';
 
@@ -84,6 +84,7 @@ detectChallenge();
 updateCounter();
 
 document.getElementById('btnStart').addEventListener('click', () => {
+  trackEvent('quiz_start', { has_challenge: !!challengeType });
   startQuiz();
   showScreen('screen-quiz');
 });
