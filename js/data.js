@@ -70,7 +70,7 @@ export const QUESTIONS = [
   },
   {
     id: 'time_of_day',
-    text: 'Wanneer hit je play?',
+    text: 'Wanneer luister jij het meest?',
     type: 'single',
     dimension: 'time_of_day',
     options: [

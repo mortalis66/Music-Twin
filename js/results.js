@@ -210,17 +210,17 @@ function renderRadar(vector, color) {
   for (const frac of [0.25, 0.5, 0.75, 1]) {
     const r = maxR * frac;
     const pts = Array.from({ length: n }, (_, i) => polar(i, r).join(',')).join(' ');
-    gridLines += `<polygon points="${pts}" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>`;
+    gridLines += `<polygon points="${pts}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>`;
   }
 
   let axes = '';
   let labelEls = '';
   for (let i = 0; i < n; i++) {
     const [ex, ey] = polar(i, maxR);
-    axes += `<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>`;
+    axes += `<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>`;
 
     const [lx, ly] = polar(i, maxR + 18);
-    labelEls += `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="central" fill="rgba(255,255,255,0.35)" font-size="10" font-weight="600" font-family="system-ui">${labels[i]}</text>`;
+    labelEls += `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="central" fill="rgba(255,255,255,0.8)" font-size="11" font-weight="700" font-family="'Inter',system-ui">${labels[i]}</text>`;
   }
 
   const dataPoints = vector.map((v, i) => polar(i, Math.max(v, 0.05) * maxR).join(',')).join(' ');
