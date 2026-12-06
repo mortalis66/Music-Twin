@@ -166,10 +166,10 @@ export const QUESTIONS = [
   },
   {
     id: 'fav_artist',
-    text: 'Je nummer 1 artiest op dit moment?',
+    text: 'Je nummer 1 artiest of band op dit moment?',
     type: 'text',
     scored: false,
-    placeholder: 'Typ een artiestnaam...'
+    placeholder: 'Typ een artiest of band...'
   },
   {
     id: 'last_concert',
