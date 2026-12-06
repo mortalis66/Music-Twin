@@ -61,8 +61,9 @@ export const QUESTIONS = [
     dimension: 'era',
     options: [
       { label: '60s — 70s', emoji: '🌸', value: 0.1 },
-      { label: '80s — 90s', emoji: '📼', value: 0.3 },
-      { label: '2000s', emoji: '💿', value: 0.5 },
+      { label: '80s', emoji: '📼', value: 0.25 },
+      { label: '90s', emoji: '💿', value: 0.4 },
+      { label: '2000s', emoji: '📀', value: 0.55 },
       { label: '2010s', emoji: '📱', value: 0.7 },
       { label: 'Nu — alles van dit jaar', emoji: '⚡', value: 0.9 }
     ]
