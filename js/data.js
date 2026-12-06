@@ -73,10 +73,12 @@ export const QUESTIONS = [
     type: 'single',
     dimension: 'time_of_day',
     options: [
-      { label: 'Ochtend', emoji: '🌅', value: 0.2 },
-      { label: 'Onderweg', emoji: '🚗', value: 0.4 },
+      { label: 'Ochtend', emoji: '🌅', value: 0.15 },
+      { label: 'Middag', emoji: '☀️', value: 0.3 },
+      { label: 'Onderweg', emoji: '🚗', value: 0.45 },
       { label: 'Avond', emoji: '🌆', value: 0.6 },
-      { label: 'Nacht', emoji: '🌙', value: 0.9 }
+      { label: 'Nacht', emoji: '🌙', value: 0.8 },
+      { label: 'De hele dag', emoji: '🔁', value: 0.5 }
     ]
   },
   {
