@@ -22,12 +22,15 @@ export function showResults(answers, challengeType) {
   const container = document.getElementById('resultsContainer');
   container.innerHTML = `
     <div class="results">
-      <span class="result-emoji">${type.emoji}</span>
-      <h2 class="result-name" style="color:${type.color}">you are giving...</h2>
-      <h1 class="result-type" style="color:${type.color}">${type.name}</h1>
-      <p class="result-description">${type.description}</p>
-      <div class="result-traits">
-        ${type.traits.map(t => `<span class="result-trait">${t}</span>`).join('')}
+      <div class="result-card" style="--type-color:${type.color}">
+        <div class="vinyl-spinner"></div>
+        <span class="result-emoji">${type.emoji}</span>
+        <p class="result-label">your music type is</p>
+        <h1 class="result-type" style="color:${type.color}">${type.name}</h1>
+        <p class="result-description">${type.description}</p>
+        <div class="result-traits">
+          ${type.traits.map(t => `<span class="result-trait">${t}</span>`).join('')}
+        </div>
       </div>
       ${funFacts}
       <div class="radar-chart">${renderRadar(vector, type.color)}</div>
@@ -168,21 +171,23 @@ function escapeHtml(str) {
 }
 
 function launchConfetti() {
-  const colors = ['#e040fb', '#00e5ff', '#ff6090', '#69f0ae', '#ffd740', '#7c4dff'];
+  const colors = ['#e040fb', '#00e5ff', '#ff6090', '#69f0ae', '#ffd740', '#7c4dff', '#ff9100'];
   const container = document.getElementById('resultsContainer');
-  for (let i = 0; i < 50; i++) {
+  for (let i = 0; i < 60; i++) {
     const particle = document.createElement('div');
     particle.className = 'confetti';
+    const size = 4 + Math.random() * 8;
     particle.style.cssText = `
       left:${Math.random() * 100}%;
       background:${colors[Math.floor(Math.random() * colors.length)]};
-      animation-delay:${Math.random() * 0.5}s;
-      animation-duration:${1.5 + Math.random() * 2}s;
-      width:${4 + Math.random() * 6}px;
-      height:${4 + Math.random() * 6}px;
+      animation-delay:${Math.random() * 0.6}s;
+      animation-duration:${1.5 + Math.random() * 2.5}s;
+      width:${size}px;
+      height:${size * (0.4 + Math.random() * 0.6)}px;
+      border-radius:${Math.random() > 0.5 ? '50%' : '2px'};
     `;
     container.appendChild(particle);
-    setTimeout(() => particle.remove(), 4000);
+    setTimeout(() => particle.remove(), 4500);
   }
 }
 
@@ -205,27 +210,27 @@ function renderRadar(vector, color) {
   for (const frac of [0.25, 0.5, 0.75, 1]) {
     const r = maxR * frac;
     const pts = Array.from({ length: n }, (_, i) => polar(i, r).join(',')).join(' ');
-    gridLines += `<polygon points="${pts}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>`;
+    gridLines += `<polygon points="${pts}" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>`;
   }
 
   let axes = '';
   let labelEls = '';
   for (let i = 0; i < n; i++) {
     const [ex, ey] = polar(i, maxR);
-    axes += `<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>`;
+    axes += `<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>`;
 
     const [lx, ly] = polar(i, maxR + 18);
-    labelEls += `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="central" fill="rgba(255,255,255,0.4)" font-size="10" font-family="system-ui">${labels[i]}</text>`;
+    labelEls += `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="central" fill="rgba(255,255,255,0.35)" font-size="10" font-weight="600" font-family="system-ui">${labels[i]}</text>`;
   }
 
   const dataPoints = vector.map((v, i) => polar(i, Math.max(v, 0.05) * maxR).join(',')).join(' ');
 
   return `<svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">
     ${gridLines}${axes}
-    <polygon points="${dataPoints}" fill="${color}33" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="${dataPoints}" fill="${color}22" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"/>
     ${vector.map((v, i) => {
       const [dx, dy] = polar(i, Math.max(v, 0.05) * maxR);
-      return `<circle cx="${dx}" cy="${dy}" r="3" fill="${color}"/>`;
+      return `<circle cx="${dx}" cy="${dy}" r="3.5" fill="${color}"/>`;
     }).join('')}
     ${labelEls}
   </svg>`;

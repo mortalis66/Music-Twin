@@ -11,9 +11,15 @@
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-size='28'>🎵</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- Animated Equalizer Background -->
+  <div class="eq-bars" id="eqBars" aria-hidden="true"></div>
+
   <noscript>
     <p style="text-align:center;padding:40px;color:#9e9e9e;font-family:system-ui">
       MuziekTwin heeft JavaScript nodig om te werken. Zet JavaScript aan in je browser.
@@ -26,6 +32,9 @@
         <div class="logo" aria-hidden="true">🎵</div>
         <h1 class="welcome__title">MuziekTwin</h1>
         <p class="welcome__tagline">Wat is jouw music vibe?</p>
+        <div class="wave-divider" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
         <p class="welcome__subtitle" id="welcomeSubtitle">Ontdek welk muziektype jij bent en dare je vrienden om te matchen</p>
         <div class="welcome__badges">
           <span class="welcome__badge">14 vragen</span>
@@ -67,6 +76,21 @@
     </div>
   </section>
 
+  <script>
+    // Generate equalizer bars
+    const eqBars = document.getElementById('eqBars');
+    for (let i = 0; i < 40; i++) {
+      const bar = document.createElement('div');
+      bar.className = 'eq-bar';
+      const minH = 4 + Math.random() * 12;
+      const maxH = 30 + Math.random() * 70;
+      bar.style.setProperty('--min', minH + 'px');
+      bar.style.setProperty('--max', maxH + 'px');
+      bar.style.setProperty('--dur', (0.6 + Math.random() * 1.2) + 's');
+      bar.style.setProperty('--delay', (Math.random() * 0.8) + 's');
+      eqBars.appendChild(bar);
+    }
+  </script>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>
