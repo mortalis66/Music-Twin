@@ -89,6 +89,33 @@ body::before {
   100% { height: var(--max, 60px); }
 }
 
+/* === Music Toggle === */
+.music-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s;
+}
+.music-toggle:hover {
+  background: rgba(255,255,255,0.15);
+  transform: scale(1.1);
+}
+.music-toggle__icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
 /* === Layout === */
 .container {
   max-width: 480px;
